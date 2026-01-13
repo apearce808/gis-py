@@ -1,0 +1,23 @@
+from arcgis.gis import GIS
+import pprint
+
+gis = GIS("portal", "username", "password")
+print('Connected')
+
+servers = gis.admin.servers.get(role="HOSTING_SERVER")
+print(servers)
+
+server1 = servers[0]
+services = server1.services.list(folder="EMA")
+service = services[0]
+pprint.pprint(service)
+
+#for service in services:
+ii = service.iteminformation
+manifest = ii.manifest
+pprint.pprint(manifest['databases'][0]['onServerName'])
+pprint.pprint(manifest['databases'][0]['datasets'])
+
+#print('-')
+#properties = ii.properties
+#pprint.pprint(properties)
